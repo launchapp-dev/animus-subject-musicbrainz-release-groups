@@ -1,0 +1,64 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-musicbrainz-release-groups"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "MusicBrainz release group search subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-musicbrainz-release-groups"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "musicbrainz.release_group/list",
+  "musicbrainz.release_group/get",
+  "musicbrainz.release_group/schema",
+  "health/check",
+]
+subject_kinds = ["musicbrainz.release_group"]
+
+[[env]]
+key = "MUSICBRAINZ_RELEASE_GROUP_QUERY"
+description = "Optional MusicBrainz Lucene release-group query. Defaults to releasegroup:\"News of the World\" AND arid:0383dadf-2a4e-4d10-a46a-e9e041da8eb3."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_RELEASE_GROUP_ARTIST_MBID"
+description = "Optional MusicBrainz artist MBID filter appended to the release-group query."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_RELEASE_GROUP_PRIMARY_TYPE"
+description = "Optional primary type filter appended to the release-group query, such as Album or Single."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_RELEASE_GROUP_SECONDARY_TYPE"
+description = "Optional secondary type filter appended to the release-group query, such as Compilation or Live."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_USER_AGENT"
+description = "Optional meaningful MusicBrainz User-Agent with app and contact information."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_API_URL"
+description = "Optional MusicBrainz API base URL. Defaults to https://musicbrainz.org/ws/2."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_RELEASE_GROUP_LOCAL_QUERY"
+description = "Optional local text query applied to release groups after fetch."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_RELEASE_GROUP_LIMIT"
+description = "Optional maximum release-group count from 1 to 100. Defaults to 25."
+required = false
